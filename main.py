@@ -1,57 +1,27 @@
-class Phone:
-    def __init__(
-        self,
-        brand: str,
-        model: str,
-        price: float,
-        color: str,
-        storage_gb: int,
-        is_in_stock: bool
-    ) -> None:
-        self.brand = brand
-        self.model = model
-        self.price = price
-        self.color = color
-        self.storage_gb = storage_gb
-        self.is_in_stock = is_in_stock
-
-    def get_full_name(self) -> str:
-        return f"{self.brand} {self.model}"
-
-    def apply_discount(self, discount_percent: float) -> None:
-        self.price *= (1 - discount_percent / 100)
-
-    def check_availability(self) -> str:
-        if self.is_in_stock:
-            return "В наличии"
-        else:
-            return "Нет в наличии"
-
-    def __str__(self) -> str:
-        return (
-            f"{self.brand} {self.model} | "
-            f"{self.storage_gb}GB | "
-            f"{self.color} | "
-            f"{self.price:.2f} руб | "
-            f"{self.check_availability()}"
-        )
+from bst import BinarySearchTree
 
 
-# Создание объектов
-phone1 = Phone("Apple", "iPhone 15", 120000.0, "Black", 256, True)
-phone2 = Phone("Samsung", "Galaxy S24", 95000.0, "White", 128, True)
-phone3 = Phone("Xiaomi", "Redmi Note 13", 35000.0, "Blue", 256, False)
-phone4 = Phone("Google", "Pixel 8", 88000.0, "Gray", 128, True)
+def main() -> None:
+    tree = BinarySearchTree()
 
-# Демонстрация методов
-print(phone1.get_full_name())
+    print("== Insert ==")
+    tree.insert(5, "a")
+    tree.insert(3, "b")
+    tree.insert(7, "c")
+    tree.insert(4, "d")
+    print("height:", tree.height())
+    print("balanced:", tree.is_balanced())
 
-phone1.apply_discount(10)
-print("После скидки:", phone1.price)
+    print("\n== Search ==")
+    print("search 5:", tree.search(5))
+    print("search 10:", tree.search(10))
 
-print(phone3.check_availability())
+    print("\n== Delete ==")
+    tree.delete(3)
+    print("search 3 after delete:", tree.search(3))
+    print("height after delete:", tree.height())
+    print("balanced after delete:", tree.is_balanced())
 
-print(phone1)
-print(phone2)
-print(phone3)
-print(phone4)
+
+if __name__ == "__main__":
+    main()
